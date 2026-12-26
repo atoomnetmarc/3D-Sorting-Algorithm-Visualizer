@@ -1,6 +1,6 @@
 # Architecture Overview
 
-The 3D Sorting Algorithm Visualizer is designed with a modular architecture that separates concerns into dedicated components, ensuring maintainability, extensibility, and clarity.
+The 3D Sorting Algorithm Visualizer consists of separate modules, each with its own task. This keeps the code clear and easy to maintain and extend.
 
 ---
 
@@ -14,8 +14,8 @@ Handles all user interface elements:
 - Speed slider
 - Start/Pause and Step buttons
 - Countdown timer display
-- User interaction event listeners
-- Displays algorithm descriptions dynamically using metadata
+- Event listeners for user actions
+- Algorithm descriptions, taken from the metadata
 
 ### `visualizer.js`
 
@@ -31,11 +31,11 @@ Manages the 3D visualization using Three.js:
 Controls the sorting process:
 
 - Manages sorting state, pause/resume, and step functionality
-- Interfaces with sorting algorithm generators
+- Runs the sorting algorithm generators
 - Handles countdown timer and automatic algorithm switching
-- Coordinates updates to the visualizer and UI
+- Updates the visualizer and the UI
 - Implements (or plans to implement) a **Finite State Machine (FSM)** to manage states like IDLE, SORTING, PAUSED, COUNTDOWN, CANCELING
-- Supports switching algorithms mid-sort using cancellation flags
+- Uses cancellation flags to switch algorithms mid-sort
 
 ### `app.js`
 
@@ -47,33 +47,33 @@ Entry point:
 
 ### `algorithm/` directory
 
-Contains individual sorting algorithms implemented as asynchronous generators yielding steps for visualization.
+Contains the sorting algorithms. Each one is an asynchronous generator that yields steps for visualization.
 
 Each algorithm module exports:
 - An async generator function
 - Metadata (`name`, `description`, `isSlow`, `nonNegativeOnly`, `supportsEmpty`, etc.)
 
-The metadata is used to dynamically populate the UI and configure tests.
+The UI and the tests use this metadata.
 
 ---
 
 ## Data Flow
 
-1. User interacts with UI controls.
-2. UI module notifies Sort Controller of user actions.
-3. Sort Controller manages the sorting generator, controlling pause/resume/step.
-4. Sorting algorithms yield steps, which Sort Controller uses to update highlights and data.
-5. Visualizer highlights bars based on current data and indices.
-6. Countdown timer triggers automatic algorithm switching and array resets.
+1. The user operates the UI controls.
+2. The UI module tells the Sort Controller what the user does.
+3. The Sort Controller runs the sorting generator and handles pause/resume/step.
+4. The sorting algorithm yields steps. The Sort Controller uses them to update highlights and data.
+5. The Visualizer highlights bars based on the current data and indices.
+6. The countdown timer starts the next algorithm and resets the array.
 
 ---
 
 ## Design Principles
 
-- **Separation of concerns:** Each module has a single, well-defined responsibility.
-- **Modularity:** Components can be developed, tested, and extended independently.
-- **Extensibility:** New features or algorithms can be added with minimal impact.
-- **Maintainability:** Clear structure reduces complexity and bugs.
+- **Separation of concerns:** Each module has one clear task.
+- **Modularity:** You can develop, test, and extend each module on its own.
+- **Extensibility:** You can add features or algorithms with few changes to existing code.
+- **Maintainability:** A clear structure reduces complexity and bugs.
 
 ---
 
@@ -85,7 +85,7 @@ Each bar is a 3D object with:
 - **position:** X and Y coordinates
 - **color:** Fixed rainbow gradient based on value
 
-This enables smooth animations and clear visual feedback.
+This makes smooth animations and clear visual feedback possible.
 
 ---
 

@@ -7,7 +7,7 @@
 
 ## Running Locally
 
-Because ES module imports require a server context, **do not** open `index.html` directly from the filesystem.
+**Do not** open `index.html` directly from the filesystem. ES module imports only work through a web server.
 
 ### Using Node.js
 
@@ -21,7 +21,7 @@ This starts a local server (default: http://localhost:3000). Open the URL in you
 
 ### Using Python
 
-Alternatively, run:
+Or run:
 
 ```bash
 python3 -m http.server
@@ -59,7 +59,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 - `index.html`: Canvas and UI controls
 - `style.css`: Styling
-- `app.js`: Main entry point, initializes UI, visualization, and sorting logic
+- `app.js`: Main entry point, starts the UI, visualization, and sorting logic
 - `controller.js`: Handles sorting control, state management, and UI interactions
 - `visualizer.js`: 3D visualization using Three.js
 - `algorithm/`: Folder containing individual sorting algorithms with metadata
@@ -68,7 +68,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 ## Running Tests
 
-This project uses **Jest** for unit testing of sorting algorithms.
+**Jest** runs the unit tests of the sorting algorithms.
 
 To run tests:
 
@@ -82,6 +82,6 @@ or
 npx jest
 ```
 
-Tests will automatically detect all algorithms and verify correctness, respecting metadata flags (e.g., skipping large inputs for slow algorithms).
+The tests find all algorithms automatically and check that they sort correctly. They follow the metadata flags (e.g., they skip large inputs for slow algorithms).
 
-Make sure to run tests after adding or modifying algorithms.
+Run the tests after you add or change an algorithm.

@@ -96,7 +96,7 @@ function transitionTo(newState) {
   }
 
   if (newState === 'PAUSED') {
-    // nothing special, sortLoop respects pause
+    // Nothing to do here: sortLoop waits while paused
   }
 
   if (newState === 'CANCELING') {

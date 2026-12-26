@@ -34,7 +34,7 @@ body {
   text-align: center;
 }
 
-/* Removed fixed width on #controls */
+/* #controls has no fixed width, so the panel stays responsive */
 
 #speedSlider {
   width: 120px;

@@ -5,7 +5,7 @@ const BAR_COUNT = 50;
 
 // The data array representing the sorting state
 
-// These will be dynamically calculated
+// updateScaleAndBars() calculates this
 let BAR_WIDTH = 1;
 
 // Map from value to fixed hue (based on sorted order)
@@ -24,8 +24,7 @@ let scene, camera, renderer, controls, barsGroup;
 let indicatorGroup = null;
 
 export function initVisualizer(canvas) {
-  // WebGL support check
-  // Inline WebGL support checks
+  // Shows a WebGL error message on top of the canvas
   function showWebGLError(canvas, message) {
     if (!canvas || !canvas.parentNode) return;
     // Prevent duplicate error messages
@@ -48,7 +47,7 @@ export function initVisualizer(canvas) {
     canvas.parentNode.appendChild(errorMsg);
   }
 
-  // Removed redundant pre-check for WebGL2/WebGL1 support.
+  // No WebGL pre-check here: creating the renderer below detects missing support.
 
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x202020);

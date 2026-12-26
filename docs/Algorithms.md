@@ -1,6 +1,6 @@
 # Sorting Algorithms
 
-The visualizer supports a wide range of sorting algorithms, each implemented as an **async generator** that yields steps for visualization.
+The visualizer supports these sorting algorithms. Each one is an **async generator** that yields steps for visualization.
 
 ---
 
@@ -35,8 +35,8 @@ The visualizer supports a wide range of sorting algorithms, each implemented as 
 
 ## Implementation Guidelines
 
-- **Async Generators:** Each algorithm should be implemented as an asynchronous generator function that yields steps (comparisons, swaps) for visualization.
-- **Stateless Design:** Algorithms must be stateless, relying solely on input data and yielding steps without maintaining internal state. This allows seamless switching between algorithms during sorting.
+- **Async Generators:** Write each algorithm as an asynchronous generator function that yields steps (comparisons, swaps) for visualization.
+- **Stateless Design:** Algorithms must be stateless: they use only the input data and keep no internal state. This makes it possible to switch algorithms during sorting.
 - **Highlighting:** When two bars are compared, highlight them (e.g., in yellow).
 - **Fixed Colors:** Bars retain their fixed rainbow gradient color during sorting.
 
@@ -44,9 +44,9 @@ The visualizer supports a wide range of sorting algorithms, each implemented as 
 
 ## Educational Features
 
-- **Switching Algorithms Mid-Sort:** You can change algorithms during sorting. The new algorithm will continue sorting the current, partially sorted array.
-- **Partially Sorted Data:** Switching mid-sort helps compare how different algorithms handle partially sorted data.
-- **Reset for Fresh Sort:** To see a pure run, pause and reset the array before starting a new algorithm.
+- **Switching Algorithms Mid-Sort:** You can change algorithms during sorting. The new algorithm continues with the current, partially sorted array.
+- **Partially Sorted Data:** By switching mid-sort you can compare how algorithms handle partially sorted data.
+- **Reset for Fresh Sort:** To see a complete run of one algorithm, pause and reset the array before starting a new algorithm.
 
 ---
 
@@ -62,22 +62,22 @@ Each sorting algorithm module exports an object containing:
 - (Optional) `complexity`: Time and space complexity information
 - `generator`: The async generator function implementing the algorithm
 
-This metadata is used to:
+This metadata:
 
-- Dynamically populate the algorithm selector dropdown
-- Display algorithm descriptions in the UI
-- Adjust test cases (e.g., skip large inputs for slow algorithms)
+- Fills the algorithm selector dropdown
+- Provides the algorithm descriptions in the UI
+- Adjusts test cases (e.g., skips large inputs for slow algorithms)
 
-When adding new algorithms, **always include appropriate metadata**.
+When you add an algorithm, **always include correct metadata**.
 
 ---
 
 ## Documentation Tips
 
-When implementing algorithms, include clear comments explaining:
+When you implement an algorithm, add clear comments that explain:
 
 - The algorithm's logic
 - Key steps and decisions
-- Any important considerations or edge cases
+- Edge cases and other important points
 
-Well-documented code improves maintainability and understanding.
+Well-documented code is easier to understand and maintain.

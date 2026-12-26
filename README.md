@@ -1,12 +1,18 @@
 # 3D Sorting Algorithm Visualizer
 
-An interactive 3D visualization of sorting algorithms built with Three.js. It demonstrates how different algorithms sort an array, with smooth animations, rainbow colors, and user controls.
+An interactive 3D visualization of sorting algorithms, built with Three.js. You see how different algorithms sort an array, with smooth animations and rainbow colors, and you control the process.
 
 ---
 
 ## Implementation Process
 
-This project was developed collaboratively with the AI models [Quasar Alpha](https://openrouter.ai/openrouter/quasar-alpha) (which was an early test version of OpenAI GPT-4.1) and [OpenAI GPT-4.1](https://openrouter.ai/openai/gpt-4.1). The development was structured into milestones, each implemented step-by-step by the AI. After completing each milestone, the human operator, [Marc Ketel](https://github.com/atoomnetmarc/), reviewed the implementation and discussed the AI's experiences and challenges. These insights were then incorporated back into the milestone, creating an iterative feedback loop that refined the development process.
+This project is a collaboration between a human, [Marc Ketel](https://github.com/atoomnetmarc/), and two AI models: [Quasar Alpha](https://openrouter.ai/openrouter/quasar-alpha) (an early test version of OpenAI GPT-4.1) and [OpenAI GPT-4.1](https://openrouter.ai/openai/gpt-4.1).
+
+The work is divided into milestones:
+
+1. The AI implements a milestone step by step.
+2. Marc reviews the implementation and discusses with the AI what went well and what was difficult.
+3. The lessons go back into the milestone description, which improves the next attempt.
 
 ```mermaid
 flowchart LR
@@ -24,10 +30,10 @@ flowchart LR
 ## Features
 
 - Visualizes **over 25 sorting algorithms**, including Bubble Sort, Insertion Sort, Quicksort, Merge Sort, TimSort, Bitonic Sort, and more
-- All algorithms implemented as **async generators** yielding visualization steps
-- Each algorithm exports **metadata** (`name`, `description`, `isSlow`, etc.) used for UI and testing
+- Implements all algorithms as **async generators** that yield visualization steps
+- Each algorithm exports **metadata** (`name`, `description`, `isSlow`, etc.) for the UI and the tests
 - Adjustable speed slider
-- Responsive, optimized layout with fixed rainbow gradient colors
+- Responsive layout with fixed rainbow gradient colors
 - Dark theme
 - Sorting indicators and highlighting
 - Start/Pause and Step controls
@@ -40,7 +46,7 @@ flowchart LR
 
 ## Quick Start
 
-Because ES module imports require a server context, **do not** open `index.html` directly. Instead, serve the project with a local web server.
+**Do not** open `index.html` directly. ES module imports only work through a web server, so serve the project with a local one.
 
 ### Using Node.js
 
@@ -67,17 +73,17 @@ Open [http://localhost:8000](http://localhost:8000).
 - [Architecture Overview](docs/Architecture.md)
 - [Sorting Algorithms](docs/Algorithms.md)
 - [Troubleshooting & FAQ](docs/Troubleshooting.md)
-- [Contributing Guidelines](docs/Contributing.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
 
 ---
 
 ## Testing
 
-This project uses [Jest](https://jestjs.io/) for unit testing of sorting algorithms.
+[Jest](https://jestjs.io/) runs the unit tests of the sorting algorithms.
 
 ### Install dependencies
 
-If you haven't already, install all dependencies (including Jest):
+Install all dependencies (including Jest):
 
 ```bash
 npm install
@@ -85,7 +91,7 @@ npm install
 
 ### Run tests
 
-To execute all unit tests:
+To run all unit tests:
 
 ```bash
 npx jest
@@ -105,7 +111,7 @@ To generate a code coverage report:
 npx jest --coverage
 ```
 
-The coverage report will be saved in the `coverage/` directory.
+You find the report in the `coverage/` directory.
 
 ---
 

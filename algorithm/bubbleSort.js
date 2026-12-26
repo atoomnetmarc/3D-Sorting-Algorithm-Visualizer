@@ -21,7 +21,7 @@ export const bubbleSort = {
           swapped = true;
           yield { type: 'swap', indices: [i, i + 1] };
         }
-        // Yield control to avoid blocking UI
+        // Yield control so the UI does not block
         await new Promise(resolve => setTimeout(resolve, 0));
       }
     } while (swapped);

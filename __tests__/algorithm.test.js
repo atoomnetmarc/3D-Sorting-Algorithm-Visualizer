@@ -56,7 +56,7 @@ describe('Sorting Algorithms', () => {
           expect(isSorted(arr)).toBe(true);
           expect(arraysHaveSameElements(arr, original)).toBe(true);
 
-          // Relax iteration count for non-comparison sorts
+          // Do not limit the iteration count for non-comparison sorts
           if (!algo.nonNegativeOnly) {
             const n = arr.length;
             const maxIterations = n <= 1 ? 3 : n * n * 2;
@@ -78,7 +78,7 @@ describe('Sorting Algorithms', () => {
         if (algo.isComparisonSort !== false) {
           expect(compareCount).toBeGreaterThan(0);
         } else {
-          // Non-comparison sort: just document that no compare steps are expected
+          // Non-comparison sorts yield no compare steps
           expect(compareCount).toBe(0);
         }
       });
