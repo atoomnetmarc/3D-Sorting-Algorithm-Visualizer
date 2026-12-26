@@ -25,8 +25,10 @@ export const bucketSort = {
       bucket.sort((a, b) => a - b);
       for (const val of bucket) {
         yield { type: 'compare', indices: [idx, idx] };
-        array[idx] = val;
-        yield { type: 'swap', indices: [idx, idx] };
+        // Swap the value into place, so the array is complete at every step
+        const from = array.indexOf(val, idx);
+        [array[idx], array[from]] = [array[from], array[idx]];
+        yield { type: 'swap', indices: [idx, from] };
         idx++;
         await new Promise(resolve => setTimeout(resolve, 0));
       }

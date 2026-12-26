@@ -13,46 +13,25 @@ export const cycleSort = {
     const n = array.length;
 
     for (let cycleStart = 0; cycleStart < n - 1; cycleStart++) {
-      let item = array[cycleStart];
-      let pos = cycleStart;
-
-      for (let i = cycleStart + 1; i < n; i++) {
-        yield { type: 'compare', indices: [i, cycleStart] };
-        if (array[i] < item) {
-          pos++;
-        }
-        await new Promise(resolve => setTimeout(resolve, 0));
-      }
-
-      if (pos === cycleStart) continue;
-
-      while (item === array[pos]) {
-        pos++;
-      }
-
-      if (pos !== cycleStart) {
-        [array[pos], item] = [item, array[pos]];
-        yield { type: 'swap', indices: [pos, cycleStart] };
-      }
-
-      while (pos !== cycleStart) {
-        pos = cycleStart;
+      // array[cycleStart] holds the element that is not in place yet
+      while (true) {
+        let pos = cycleStart;
         for (let i = cycleStart + 1; i < n; i++) {
           yield { type: 'compare', indices: [i, cycleStart] };
-          if (array[i] < item) {
+          if (array[i] < array[cycleStart]) {
             pos++;
           }
           await new Promise(resolve => setTimeout(resolve, 0));
         }
 
-        while (item === array[pos]) {
+        if (pos === cycleStart) break;
+
+        while (array[pos] === array[cycleStart]) {
           pos++;
         }
 
-        if (item !== array[pos]) {
-          [array[pos], item] = [item, array[pos]];
-          yield { type: 'swap', indices: [pos, cycleStart] };
-        }
+        [array[pos], array[cycleStart]] = [array[cycleStart], array[pos]];
+        yield { type: 'swap', indices: [pos, cycleStart] };
       }
     }
   }

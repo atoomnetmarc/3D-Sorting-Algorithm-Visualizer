@@ -89,6 +89,17 @@ describe('Sorting Algorithms', () => {
         expect(types).toContain('swap');
       });
 
+      it('keeps every element while it sorts', async () => {
+        // Longer than one TimSort run. The steps are limited for slow algorithms.
+        const original = Array.from({ length: 40 }, (_, i) => (i + 8) % 40);
+        const arr = [...original];
+        let steps = 0;
+        for await (const _ of algo.generator(arr)) {
+          expect(arraysHaveSameElements(arr, original)).toBe(true);
+          if (++steps === 500) break;
+        }
+      });
+
       // Skip large array test for slow algorithms
       if (!algo.isSlow) {
         it(`sorts large random array`, async () => {

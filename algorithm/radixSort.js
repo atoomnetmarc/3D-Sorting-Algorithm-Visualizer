@@ -35,8 +35,10 @@ export const radixSort = {
 
       for (let i = 0; i < array.length; i++) {
         yield { type: 'compare', indices: [i, i] };
-        array[i] = output[i];
-        yield { type: 'swap', indices: [i, i] };
+        // Swap the value into place, so the array is complete at every step
+        const from = array.indexOf(output[i], i);
+        [array[i], array[from]] = [array[from], array[i]];
+        yield { type: 'swap', indices: [i, from] };
         await new Promise(resolve => setTimeout(resolve, 0));
       }
 
