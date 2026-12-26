@@ -3,7 +3,8 @@
 ## Prerequisites
 
 - A modern web browser (Chrome, Firefox, Edge)
-- [Node.js](https://nodejs.org/) **or** Python 3 (for local server)
+- [Node.js](https://nodejs.org/) **or** Python 3 (for local server). The tests need Node.js.
+- An internet connection: the browser loads Three.js from a CDN
 
 ## Running Locally
 
@@ -33,7 +34,7 @@ Then open [http://localhost:8000](http://localhost:8000).
 
 ### Using a CDN
 
-Add this to your HTML:
+`index.html` loads Three.js with this import map:
 
 ```html
 <script type="importmap">
@@ -59,7 +60,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 - `index.html`: Canvas and UI controls
 - `style.css`: Styling
-- `app.js`: Main entry point, starts the UI, visualization, and sorting logic
+- `app.js`: Main entry point, starts the visualizer and the controller
 - `controller.js`: Handles sorting control, state management, and UI interactions
 - `visualizer.js`: 3D visualization using Three.js
 - `algorithm/`: Folder containing individual sorting algorithms with metadata
@@ -70,16 +71,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 **Jest** runs the unit tests of the sorting algorithms.
 
+Install the dependencies once:
+
+```bash
+npm install
+```
+
 To run tests:
 
 ```bash
 npm test
-```
-
-or
-
-```bash
-npx jest
 ```
 
 The tests find all algorithms automatically and check that they sort correctly. They follow the metadata flags (e.g., they skip large inputs for slow algorithms).

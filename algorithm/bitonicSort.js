@@ -16,31 +16,20 @@ export const bitonicSort = {
   spaceComplexity: 'O(1)',
 
   async *generator(array) {
-      function nextPowerOfTwo(n) {
-        return 2 ** Math.ceil(Math.log2(n));
-      }
-
-      const originalLength = array.length;
-      const paddedLength = nextPowerOfTwo(originalLength);
-
-      // Pad with Infinity to make length a power of two
-      for (let i = originalLength; i < paddedLength; i++) {
-        array.push(Infinity);
-      }
-
       async function* bitonicSortRecursive(arr, low, cnt, dir) {
         if (cnt > 1) {
           const k = Math.floor(cnt / 2);
-          yield* bitonicSortRecursive(arr, low, k, true);
-          yield* bitonicSortRecursive(arr, low + k, k, false);
+          yield* bitonicSortRecursive(arr, low, k, !dir);
+          yield* bitonicSortRecursive(arr, low + k, cnt - k, dir);
           yield* bitonicMerge(arr, low, cnt, dir);
         }
       }
 
       async function* bitonicMerge(arr, low, cnt, dir) {
         if (cnt > 1) {
-          const k = Math.floor(cnt / 2);
-          for (let i = low; i < low + k; i++) {
+          // Largest power of two below cnt, so any array length works
+          const k = 2 ** (Math.ceil(Math.log2(cnt)) - 1);
+          for (let i = low; i < low + cnt - k; i++) {
             yield { type: 'compare', indices: [i, i + k] };
             if ((dir && arr[i] > arr[i + k]) || (!dir && arr[i] < arr[i + k])) {
               [arr[i], arr[i + k]] = [arr[i + k], arr[i]];
@@ -49,13 +38,10 @@ export const bitonicSort = {
             await new Promise(resolve => setTimeout(resolve, 0));
           }
           yield* bitonicMerge(arr, low, k, dir);
-          yield* bitonicMerge(arr, low + k, k, dir);
+          yield* bitonicMerge(arr, low + k, cnt - k, dir);
         }
       }
 
-      yield* bitonicSortRecursive(array, 0, paddedLength, true);
-
-      // Remove padding
-      array.length = originalLength;
+      yield* bitonicSortRecursive(array, 0, array.length, true);
     }
 };

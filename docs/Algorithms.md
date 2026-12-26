@@ -1,6 +1,6 @@
 # Sorting Algorithms
 
-The visualizer supports these sorting algorithms. Each one is an **async generator** that yields steps for visualization.
+The visualizer supports these 24 sorting algorithms. Each one is an **async generator** that yields steps for visualization. Gravity (Bead) Sort yields only `swap` steps, because it does not compare elements.
 
 ---
 
@@ -37,7 +37,7 @@ The visualizer supports these sorting algorithms. Each one is an **async generat
 
 - **Async Generators:** Write each algorithm as an asynchronous generator function that yields steps (comparisons, swaps) for visualization.
 - **Stateless Design:** Algorithms must be stateless: they use only the input data and keep no internal state. This makes it possible to switch algorithms during sorting.
-- **Highlighting:** When two bars are compared, highlight them (e.g., in yellow).
+- **Highlighting:** Yield a `compare` step when you compare two bars. The visualizer shows a yellow dot below each of them.
 - **Fixed Colors:** Bars retain their fixed rainbow gradient color during sorting.
 
 ---
@@ -46,7 +46,7 @@ The visualizer supports these sorting algorithms. Each one is an **async generat
 
 - **Switching Algorithms Mid-Sort:** You can change algorithms during sorting. The new algorithm continues with the current, partially sorted array.
 - **Partially Sorted Data:** By switching mid-sort you can compare how algorithms handle partially sorted data.
-- **Reset for Fresh Sort:** To see a complete run of one algorithm, pause and reset the array before starting a new algorithm.
+- **Fresh Sort:** The array is shuffled after each completed sort, before the next algorithm in the list starts. To see a complete run of one algorithm, select the algorithm before it in the list and let that sort finish.
 
 ---
 
@@ -59,7 +59,9 @@ Each sorting algorithm module exports an object containing:
 - `isSlow`: `true` if the algorithm is slow on large inputs (e.g., quadratic time)
 - `nonNegativeOnly`: `true` if the algorithm only supports non-negative inputs
 - `supportsEmpty`: `true` if the algorithm supports empty arrays
-- (Optional) `complexity`: Time and space complexity information
+- (Optional) `isStable`, `isInPlace`: Properties of the algorithm
+- (Optional) `isComparisonSort`: `false` if the algorithm yields no compare steps
+- (Optional) `timeComplexity`, `spaceComplexity`: Time and space complexity information
 - `generator`: The async generator function implementing the algorithm
 
 This metadata:

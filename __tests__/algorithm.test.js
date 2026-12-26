@@ -83,6 +83,12 @@ describe('Sorting Algorithms', () => {
         }
       });
 
+      it('emits swap steps so the bars are redrawn', async () => {
+        const types = [];
+        for await (const step of algo.generator([3, 1, 2])) types.push(step.type);
+        expect(types).toContain('swap');
+      });
+
       // Skip large array test for slow algorithms
       if (!algo.isSlow) {
         it(`sorts large random array`, async () => {

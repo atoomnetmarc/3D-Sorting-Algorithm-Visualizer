@@ -29,18 +29,18 @@ flowchart LR
 
 ## Features
 
-- Visualizes **over 25 sorting algorithms**, including Bubble Sort, Insertion Sort, Quicksort, Merge Sort, TimSort, Bitonic Sort, and more
+- Visualizes **24 sorting algorithms**, including Bubble Sort, Insertion Sort, Quicksort, Merge Sort, TimSort, Bitonic Sort, and more
 - Implements all algorithms as **async generators** that yield visualization steps
 - Each algorithm exports **metadata** (`name`, `description`, `isSlow`, etc.) for the UI and the tests
 - Adjustable speed slider
 - Responsive layout with fixed rainbow gradient colors
 - Dark theme
-- Sorting indicators and highlighting
-- Start/Pause and Step controls
+- Indicator dots below the compared bars
+- Start/Pause and Step controls (Step works while paused)
 - **Change algorithm during sorting** (mid-sort switching)
 - Automatic cycling with countdown timer
 - Camera controls (rotate, zoom, pan)
-- **Finite State Machine (FSM)** manages sorting states (planned or implemented)
+- **Finite State Machine (FSM)** manages sorting states
 
 ---
 
@@ -94,21 +94,17 @@ npm install
 To run all unit tests:
 
 ```bash
-npx jest
-```
-
-Or, if you have configured an npm script named `test`:
-
-```bash
 npm test
 ```
+
+The `test` script starts Jest with the Node.js option for ES modules. `npx jest` alone does not work.
 
 ### Generate coverage report
 
 To generate a code coverage report:
 
 ```bash
-npx jest --coverage
+npm test -- --coverage
 ```
 
 You find the report in the `coverage/` directory.
@@ -117,4 +113,4 @@ You find the report in the `coverage/` directory.
 
 ## License
 
-This project is open source and free to use, see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE).

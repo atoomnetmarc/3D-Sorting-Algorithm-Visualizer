@@ -3,6 +3,8 @@
  * Extracts increasing subsequences and merges.
  */
 
+import { mergeInPlace } from './mergeSort.js';
+
 export const strandSort = {
   name: 'Strand Sort',
   description: 'A stable sorting algorithm that repeatedly extracts increasing subsequences (strands) and merges them.',
@@ -16,40 +18,24 @@ export const strandSort = {
   spaceComplexity: 'O(n)',
 
   async *generator(array) {
-    const output = [];
+    const n = array.length;
+    let sorted = 0; // The first `sorted` elements are the merged output
 
-    while (array.length) {
-      const strand = [];
-      strand.push(array.shift());
-
-      for (let i = 0; i < array.length; ) {
-        yield { type: 'compare', indices: [i, -1] }; // -1 as placeholder
-        if (array[i] >= strand[strand.length - 1]) {
-          strand.push(array.splice(i, 1)[0]);
-        } else {
-          i++;
+    while (sorted < n) {
+      // Collect the next strand directly after the output
+      let strandEnd = sorted + 1;
+      for (let i = strandEnd; i < n; i++) {
+        yield { type: 'compare', indices: [i, strandEnd - 1] };
+        if (array[i] >= array[strandEnd - 1]) {
+          array.splice(strandEnd, 0, array.splice(i, 1)[0]);
+          yield { type: 'swap', indices: [strandEnd, i] };
+          strandEnd++;
         }
         await new Promise(resolve => setTimeout(resolve, 0));
       }
 
-      let i = 0, j = 0, k = 0;
-      const merged = [];
-      while (i < output.length && j < strand.length) {
-        if (output[i] <= strand[j]) {
-          merged[k++] = output[i++];
-        } else {
-          merged[k++] = strand[j++];
-        }
-      }
-      while (i < output.length) merged[k++] = output[i++];
-      while (j < strand.length) merged[k++] = strand[j++];
-
-      output.length = 0;
-      for (const val of merged) output.push(val);
-    }
-
-    for (let i = 0; i < output.length; i++) {
-      array[i] = output[i];
+      yield* mergeInPlace(array, 0, sorted, strandEnd);
+      sorted = strandEnd;
     }
   }
 };

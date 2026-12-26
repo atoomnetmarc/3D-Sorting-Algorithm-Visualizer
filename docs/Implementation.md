@@ -58,7 +58,7 @@ UI elements must **not cause layout shifts** when their content changes.
 - Give all control buttons (e.g., Start/Pause/Resume, Step) **fixed widths**, so they keep their size when their labels change.
 - Give the **algorithm dropdown** a fixed width that fits all algorithm names completely.
 - Give the **algorithm description** area a fixed width and a fixed height, with vertical scrolling if the text does not fit. This keeps the control panel the same size.
-- Show a simple status indicator (e.g., "Sorting", "Paused") with a fixed width. The Finite State Machine (FSM) in Milestone 7 replaces it with a detailed state display (showing states like "IDLE", "SORTING", "PAUSED", etc.).
+- Show a simple status indicator (e.g., "Sorting", "Paused") with a fixed width. The Finite State Machine (FSM) in Milestone 8 replaces it with a detailed state display (showing states like "IDLE", "SORTING", "PAUSED", etc.).
 - Give other changing elements, like the **countdown display** and **speed slider**, fixed widths.
 - Do not give the entire control panel container a fixed width. Fix the size of the individual UI elements instead, so the panel stays responsive.
 

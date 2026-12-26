@@ -44,7 +44,10 @@ export const gravitySort = {
       for (let j = 0; j < max; j++) {
         count += beads[i][j];
       }
-      array[i] = count;
+      // Swap the value into place, so the array is complete at every step
+      const from = array.indexOf(count, i);
+      [array[i], array[from]] = [array[from], array[i]];
+      yield { type: 'swap', indices: [i, from] };
       await new Promise(resolve => setTimeout(resolve, 0));
     }
   }

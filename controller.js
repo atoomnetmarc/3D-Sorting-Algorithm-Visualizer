@@ -5,6 +5,7 @@ import { algorithms } from './algorithm/index.js';
 let fsmState = 'IDLE';
 let sortLoopPromise = null;
 let cancelRequested = false;
+let stepRequested = false;
 let currentAlgorithm = 'bubbleSort';
 let speed = 50;
 let countdownSeconds = 3;
@@ -48,9 +49,10 @@ async function sortLoop() {
   for await (const step of sorter) {
     if (cancelRequested) break;
     if (fsmState === 'PAUSED') {
-      while (fsmState === 'PAUSED' && !cancelRequested) {
+      while (fsmState === 'PAUSED' && !cancelRequested && !stepRequested) {
         await new Promise(r => setTimeout(r, 50));
       }
+      stepRequested = false;
       if (cancelRequested) break;
     }
     if (step.type === 'compare') {
@@ -88,6 +90,7 @@ function transitionTo(newState) {
   }
 
   if (newState === 'SORTING') {
+    clearInterval(countdownInterval);
     cancelRequested = false;
     if (!sortLoopPromise) {
       sortLoopPromise = sortLoop();
@@ -96,7 +99,8 @@ function transitionTo(newState) {
   }
 
   if (newState === 'PAUSED') {
-    // Nothing to do here: sortLoop waits while paused
+    // sortLoop waits while paused, until the Step button requests a step
+    stepRequested = false;
   }
 
   if (newState === 'CANCELING') {
@@ -167,13 +171,12 @@ export function initController() {
     } else if (fsmState === 'PAUSED') {
       transitionTo('SORTING');
     } else if (fsmState === 'COUNTDOWN') {
-      clearInterval(countdownInterval);
       transitionTo('SORTING');
     }
   });
 
   document.getElementById('stepBtn').addEventListener('click', () => {
-    // Optional: implement step mode if desired
+    if (fsmState === 'PAUSED') stepRequested = true;
   });
 
   algorithmSelect.addEventListener('change', async (e) => {

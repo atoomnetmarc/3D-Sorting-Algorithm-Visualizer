@@ -6,16 +6,12 @@
 
 ### 1. Visualization Too Small or Off-Center
 
-**Cause:** The camera position and bar spacing are fixed and do not adapt to the screen size.
+**Cause:** `positionCamera()` in `visualizer.js` calculates the camera distance from the total width of the bars and the camera FOV. It does not use the aspect ratio, so in a narrow window the outer bars can fall outside the view.
 
 **Fix:**
 
-- Calculate the camera distance from:
-  - Total width of bars (`BAR_COUNT * (BAR_WIDTH + spacing)`)
-  - Camera FOV
-  - Aspect ratio
-- Center the camera and raise it slightly
-- Shift the bar group upward by `-MAX_HEIGHT / 2` to center it vertically
+- Zoom out with the scroll wheel, or make the window wider. Resizing the window resets the camera.
+- In the code, change the factor `0.8` in `positionCamera()`. A larger factor moves the camera further away.
 
 ---
 
@@ -33,19 +29,18 @@
 
 **Note:** This is intentional, so you can learn from it.
 
-**Tip:** To see a fresh sort, pause and reset the array before switching.
+**Tip:** The array is shuffled after each completed sort, before the next algorithm in the list starts. To see a fresh sort of one algorithm, select the algorithm before it in the list and let that sort finish.
 
 ---
 
 ### 4. Rainbow Gradient Doesn't Appear Sorted
 
-**Cause:** Each color belongs to an index instead of a value.
+**Cause:** The array is not sorted yet. Each color belongs to a value, not to a position, so the rainbow is in order only when the array is sorted.
 
-**Fix:**
+**If you change the colors:**
 
-- Generate a color map based on data values (1 to 100)
+- Keep the color map `valueToHue` in `visualizer.js` based on data values (1 to 50)
 - Give each bar the color of its current value
-- The rainbow gradient is then in order when the array is sorted
 
 ---
 
@@ -91,7 +86,7 @@ If the application appears stuck or unresponsive:
 - Check the current FSM state (e.g., IDLE, SORTING, PAUSED, COUNTDOWN, CANCELING).
 - Check that UI events trigger the correct state transitions.
 - Do not trigger conflicting actions at the same time.
-- If switching algorithms mid-sort causes problems, check that the code respects the cancellation flags.
+- If switching algorithms mid-sort causes problems, check that the code respects the cancellation flag.
 
 ---
 
